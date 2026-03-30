@@ -118,6 +118,7 @@ int main() {
     mat1.readFromFile(file);
     cout << "Matrix 1:" << endl;
     mat1.display();
+    cout << endl;
 
     Matrix mat2;
     mat2.readFromFile(file);
@@ -136,6 +137,7 @@ int main() {
     cout << endl;
 
     cout << "Sum of diagonals of Matrix 1: " << mat1.sumOfDiagonals() << endl;
+    cout << endl;
     
     mat1.swapRows(0, 2);
     cout << "Matrix 1 after swapping rows:" << endl;
