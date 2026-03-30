@@ -1,4 +1,4 @@
-main: main.cpp
-	g++ -std=c++11 main.cpp -o main
+main: source_program.cpp
+	g++ -std=c++11 source_program.cpp -o main
 clean:
 	rm -f *.o main
