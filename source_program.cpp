@@ -30,6 +30,23 @@ public:
     void swapRows(int row1, int row2);
 };
 
+void Matrix::readFromFile(ifstream& file) {
+    for (int i = 0; i < SIZE; ++i) {
+        for (int j = 0; j < SIZE; ++j) {
+            file >> data[i][j];
+        }
+    }
+}
+
+void Matrix::display() const {
+    for (int i = 0; i < SIZE; ++i) {
+        for (int j = 0; j < SIZE; ++j) {
+            cout << data[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
 int main() {
 
     // get the filepath
