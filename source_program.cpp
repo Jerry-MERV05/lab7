@@ -47,6 +47,29 @@ void Matrix::display() const {
     }
 }
 
+Matrix Matrix::operator+(const Matrix& other) const {
+    Matrix result;
+    for (int i = 0; i < SIZE; ++i) {
+        for (int j = 0; j < SIZE; ++j) {
+            result.data[i][j] = this->data[i][j] + other.data[i][j];
+        }
+    }
+    return result;
+}
+
+Matrix Matrix::operator*(const Matrix& other) const {
+    Matrix result;
+    for (int i = 0; i < SIZE; ++i) {
+        for (int j = 0; j < SIZE; ++j) {
+            result.data[i][j] = 0; // Initialize to zero
+            for (int k = 0; k < SIZE; ++k) {
+                result.data[i][j] += this->data[i][k] * other.data[k][j];
+            }
+        }
+    }
+    return result;
+}
+
 int main() {
 
     // get the filepath
