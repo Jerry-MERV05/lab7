@@ -70,6 +70,35 @@ Matrix Matrix::operator*(const Matrix& other) const {
     return result;
 }
 
+int Matrix::sumOfDiagonals() const {
+    int sum = 0;
+
+    for (int i = 0; i < SIZE; i++) {
+        sum += data[i][i]; // Diagonal from top-left to bottom-right
+        sum += data[i][SIZE - 1 - i]; // Diagonal from top-right to bottom-left
+    }
+
+    return sum;
+}
+
+void Matrix::swapRows(int row1, int row2) {
+    if (row1 < 0 || row1 >= SIZE || row2 < 0 || row2 >= SIZE) {
+        cerr << "Invalid row indices for swapping." << endl;
+        return;
+    }
+
+    if (row1 == row2) {
+        cerr << "Cannot swap the same row." << endl;
+        return;
+    }
+
+    for (int j = 0; j < SIZE; ++j) {
+        int temp = data[row1][j];
+        data[row1][j] = data[row2][j];
+        data[row2][j] = temp;
+    }
+}
+
 int main() {
 
     // get the filepath
