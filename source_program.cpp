@@ -30,6 +30,7 @@ public:
     void swapRows(int row1, int row2);
 };
 
+// Implementation of Matrix member function readFromFile() to read values from a file into the matrix data array.
 void Matrix::readFromFile(ifstream& file) {
     for (int i = 0; i < SIZE; ++i) {
         for (int j = 0; j < SIZE; ++j) {
@@ -38,6 +39,7 @@ void Matrix::readFromFile(ifstream& file) {
     }
 }
 
+// Implementation of Matrix member function display() to print the matrix to the console.
 void Matrix::display() const {
     for (int i = 0; i < SIZE; ++i) {
         for (int j = 0; j < SIZE; ++j) {
@@ -47,6 +49,7 @@ void Matrix::display() const {
     }
 }
 
+// Implementation of Matrix member function operator+() to add two matrices and return the result as a new matrix.
 Matrix Matrix::operator+(const Matrix& other) const {
     Matrix result;
     for (int i = 0; i < SIZE; ++i) {
@@ -57,6 +60,7 @@ Matrix Matrix::operator+(const Matrix& other) const {
     return result;
 }
 
+// Implementation of Matrix member function operator*() to multiply two matrices and return the result as a new matrix.
 Matrix Matrix::operator*(const Matrix& other) const {
     Matrix result;
     for (int i = 0; i < SIZE; ++i) {
@@ -70,6 +74,7 @@ Matrix Matrix::operator*(const Matrix& other) const {
     return result;
 }
 
+// Implementation of Matrix member function sumOfDiagonals() to compute the sum of the diagonal elements of the matrix.
 int Matrix::sumOfDiagonals() const {
     int sum = 0;
 
@@ -81,17 +86,21 @@ int Matrix::sumOfDiagonals() const {
     return sum;
 }
 
+// Implementation of Matrix member function swapRows() to swap two rows of the matrix based on the provided row indices.
 void Matrix::swapRows(int row1, int row2) {
+    // Check if the provided row indices are valid
     if (row1 < 0 || row1 >= SIZE || row2 < 0 || row2 >= SIZE) {
         cerr << "Invalid row indices for swapping." << endl;
         return;
     }
 
+    // Check if the rows to be swapped are the same
     if (row1 == row2) {
         cerr << "Cannot swap the same row." << endl;
         return;
     }
 
+    // Swapping the rows elements
     for (int j = 0; j < SIZE; ++j) {
         int temp = data[row1][j];
         data[row1][j] = data[row2][j];
